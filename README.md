@@ -1,18 +1,19 @@
-# 📄 KnitPDF — AI-Powered PDF Toolkit & RAG Assistant
+# Knit❤️PDF — AI-Powered PDF Toolkit & RAG Assistant
 
-**KnitPDF** is a fast, full-stack web application that combines classic iLovePDF-style document utilities with a Retrieval-Augmented Generation (RAG) engine, automatic OCR for scanned PDFs, and cited Q&A.
+**Knit❤️PDF** is a fast, full-stack web application that combines classic iLovePDF-style document utilities with a Retrieval-Augmented Generation (RAG) engine, automatic **Gemini Vision OCR** for scanned PDFs, and interactive cited Q&A.
 
-🔗 **Live Demo:** (https://knitpdf.streamlit.app/)
+🔗 **Live Demo:** [![Open in Streamlit](https://streamlit.io)]([https://streamlit.app](https://knitpdf.streamlit.app/))
+
 
 ---
 
 ## ✨ Key Features
 
-### 🧠 AI, OCR & RAG Tools
-* **Ask PDF with Citations:** Chunks uploaded documents with page-level metadata, retrieves the top matching passages via cosine similarity (`gemini-embedding-001`), and generates grounded answers with `[Page X]` references (`gemini-2.5-flash`).
-* **Smart Topic Extract:** Enter any concept or keyword—KnitPDF embeds each page, ranks semantic relevance, and builds a brand-new downloadable PDF containing only the matching pages.
-* **Automatic Scanned PDF OCR:** Detects image-only or scanned pages with no selectable text and automatically extracts readable text using **Tesseract OCR** (`pytesseract`) so both AI tools and search work on scanned documents.
-* **Session Embedding Caching:** Uses `@st.cache_data` to cache vector embeddings per document, making follow-up queries near-instant while minimizing API usage.
+### 🧠 AI, Vision OCR & RAG Tools
+* **Interactive Ask PDF with Citations:** Automatically indexes uploaded PDFs on upload and lets users chat with documents in real time, retrieving top matching chunks via cosine similarity (`gemini-embedding-001`) and generating grounded answers with `[Page X]` citations (`gemini-3.5-flash-lite`).
+* **Smart Topic Extract:** Enter any concept or keyword—**Knit❤️PDF** embeds each page, ranks semantic relevance, and builds a brand-new downloadable PDF containing only the matching pages.
+* **Automatic Scanned PDF OCR:** Detects image-only or scanned pages with no selectable text and automatically extracts readable text using **Gemini Vision OCR** (`gemini-3.5-flash-lite`) with `@st.cache_data` caching—requiring zero extra system OCR installs.
+* **Session Embedding Caching:** Caches vector embeddings per document so follow-up questions are instantaneous while minimizing API usage.
 
 ### ⚡ Instant PDF & File Utilities (Zero LLM Overhead)
 * **Merge & Split PDF:** Combine multiple PDFs or slice custom page ranges (e.g., `1-3, 5, 8-10`) in milliseconds using `PyMuPDF`.
@@ -24,11 +25,11 @@
 ## 🏗️ Project Architecture
 
     knitpdf/
-    ├── app.py              # Custom card-grid UI, session state & tool routing (Streamlit)
-    ├── pdf_ops.py          # Deterministic PDF ops, Tesseract OCR fallback, compression & Office conversion
+    ├── app.py              # iLovePDF-inspired card UI, category filters, chat Q&A & routing
+    ├── pdf_ops.py          # Deterministic PDF ops, Gemini Vision OCR fallback, compression & Office conversion
     ├── rag_engine.py       # Overlapping chunking, cached embeddings & grounded Gemini Q&A
-    ├── requirements.txt    # Python dependencies (streamlit, pymupdf, numpy, google-genai, Pillow, pytesseract)
-    └── packages.txt        # System dependencies (libreoffice, tesseract-ocr) for Streamlit Cloud
+    ├── requirements.txt    # Python dependencies (streamlit, pymupdf, numpy, google-genai, Pillow)
+    └── packages.txt        # System dependency (libreoffice) for cloud Office-to-PDF conversion
 
 ---
 
