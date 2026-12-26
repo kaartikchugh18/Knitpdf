@@ -2,7 +2,7 @@
 
 **KnitPDF** is a fast, full-stack web application that combines classic iLovePDF-style document utilities with a Retrieval-Augmented Generation (RAG) engine, automatic OCR for scanned PDFs, and cited Q&A.
 
-🔗 **Live Demo:** [https://knitpdf.streamlit.app/]
+🔗 **Live Demo:** (https://knitpdf.streamlit.app/)
 
 ---
 
@@ -21,14 +21,35 @@
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Project Architecture
 
-```text
-knitpdf/
-├── app.py              # Custom card-grid UI, session state & tool routing (Streamlit)
-├── pdf_ops.py          # Deterministic PDF ops, Tesseract OCR fallback, compression & Office conversion
-├── rag_engine.py       # Overlapping chunking, cached embeddings & grounded Gemini Q&A
-├── requirements.txt    # Python dependencies (streamlit, pymupdf, numpy, google-genai, Pillow, pytesseract)
-└── packages.txt        # System dependencies (libreoffice, tesseract-ocr) for Streamlit Cloud
+    knitpdf/
+    ├── app.py              # Custom card-grid UI, session state & tool routing (Streamlit)
+    ├── pdf_ops.py          # Deterministic PDF ops, Tesseract OCR fallback, compression & Office conversion
+    ├── rag_engine.py       # Overlapping chunking, cached embeddings & grounded Gemini Q&A
+    ├── requirements.txt    # Python dependencies (streamlit, pymupdf, numpy, google-genai, Pillow, pytesseract)
+    └── packages.txt        # System dependencies (libreoffice, tesseract-ocr) for Streamlit Cloud
 
+---
 
+## 🚀 Run Locally
+
+1. **Clone the repository:**
+
+       git clone https://github.com
+       cd ai-pdf-toolkit
+
+2. **Create a virtual environment & install dependencies:**
+
+       python -m venv venv
+       source venv/bin/activate   # On Windows use: venv\Scripts\activate
+       pip install -r requirements.txt
+
+3. **Configure your Gemini API key:**
+   Create a `.streamlit/secrets.toml` file inside the project folder and add:
+
+       GEMINI_API_KEY = "your_gemini_api_key"
+
+4. **Launch the application:**
+
+       streamlit run app.py
