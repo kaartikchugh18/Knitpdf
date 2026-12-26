@@ -2,7 +2,7 @@
 
 **KnitPDF** is a fast, full-stack web application that combines classic iLovePDF-style document utilities with a Retrieval-Augmented Generation (RAG) engine, automatic OCR for scanned PDFs, and cited Q&A.
 
-🔗 **Live Demo:** [[knitpdf.streamlit.app](https://streamlit.app](https://knitpdf.streamlit.app/))
+🔗 **Live Demo:** [https://knitpdf.streamlit.app/]
 
 ---
 
