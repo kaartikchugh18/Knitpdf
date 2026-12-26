@@ -4,14 +4,35 @@ import shutil
 import subprocess
 import tempfile
 import fitz  # PyMuPDF
+from google import genai
+from google.genai import types
 from PIL import Image
+import streamlit as st
 
-def extract_pages_text(pdf_bytes: bytes) -> list[dict]:
-    """Extracts text page-by-page with 1-based page numbers."""
+@st.cache_data(show_spinner=False)
+def _ocr_page_with_gemini(png_bytes: bytes, api_key: str) -> str:
+    """Uses Gemini 2.5 Flash vision to extract text from a scanned PDF page image."""
+    if not api_key:
+        return ""
+    client = genai.Client(api_key=api_key)
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=[
+            types.Part.from_bytes(data=png_bytes, mime_type="image/png"),
+            "Extract all readable text from this scanned document page accurately. Return only the extracted text without extra commentary.",
+        ],
+    )
+    return (response.text or "").strip()
+
+def extract_pages_text(pdf_bytes: bytes, api_key: str = "") -> list[dict]:
+    """Extracts text page-by-page, automatically using Gemini Vision OCR on scanned pages."""
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     pages = []
     for i, page in enumerate(doc):
         text = page.get_text("text").strip()
+        if len(text) < 20 and api_key:  # Scanned/image-only page fallback
+            pix = page.get_pixmap(dpi=150)
+            text = _ocr_page_with_gemini(pix.tobytes("png"), api_key)
         if text:
             pages.append({"page": i + 1, "text": text})
     return pages
