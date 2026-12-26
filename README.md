@@ -2,7 +2,8 @@
 
 **Knit❤️PDF** is a fast, full-stack web application that combines classic iLovePDF-style document utilities with a Retrieval-Augmented Generation (RAG) engine, automatic **Gemini Vision OCR** for scanned PDFs, and interactive cited Q&A.
 
-🔗 **Live Demo:** [![Open in Streamlit](https://streamlit.io)]([https://streamlit.app](https://knitpdf.streamlit.app/))
+🔗 **Live Demo:** [![Launch KnitPDF](https://shields.io❤️PDF-Live_App-e5322d?style=for-the-badge&logo=streamlit&logoColor=white)](https://knitpdf.streamlit.app/)
+
 
 
 ---
